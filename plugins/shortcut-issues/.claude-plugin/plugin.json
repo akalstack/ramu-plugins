@@ -1,0 +1,72 @@
+{
+  "$schema": "https://getramu.dev/schema/plugin.json",
+  "name": "shortcut-issues",
+  "version": "1.0.0",
+  "description": "Your open Shortcut stories in Ramu's Work → Issues, with a thread's pull request linked back on its story.",
+  "author": {
+    "name": "Akalstack",
+    "url": "https://akalstack.com"
+  },
+  "homepage": "https://www.shortcut.com",
+  "license": "MIT",
+  "keywords": ["shortcut", "issues", "stories", "tracker", "project management"],
+  "extensions": {
+    "dev.getramu": {
+      "credentials": [
+        {
+          "id": "token",
+          "label": "Shortcut API token",
+          "env": "SHORTCUT_API_TOKEN",
+          "kind": "token",
+          "page": "https://app.shortcut.com/settings/account/api-tokens",
+          "fields": [
+            {
+              "id": "mention",
+              "label": "Your Shortcut mention name",
+              "env": "SHORTCUT_MENTION_NAME",
+              "kind": "text",
+              "pattern": "^[A-Za-z0-9._-]{1,60}$",
+              "placeholder": "ada"
+            }
+          ],
+          "check": {
+            "request": {
+              "url": "https://api.app.shortcut.com/api/v3/member",
+              "headers": { "Shortcut-Token": "{token}" }
+            },
+            "identity": "mention_name"
+          }
+        }
+      ],
+      "dataSources": [
+        {
+          "id": "shortcut",
+          "label": "Shortcut",
+          "description": "Open stories owned by you, newest first.",
+          "credential": "token",
+          "request": {
+            "url": "https://api.app.shortcut.com/api/v3/search/stories?query=owner%3A{field.mention}%20!is%3Adone&page_size=25&detail=full",
+            "headers": { "Shortcut-Token": "{token}" }
+          },
+          "rows": { "shape": "objects", "path": "data" },
+          "issues": {
+            "key": "id",
+            "title": "name",
+            "url": "app_url",
+            "updatedAt": "updated_at",
+            "body": "description",
+            "assignedToMe": true,
+            "link": {
+              "method": "POST",
+              "url": "https://api.app.shortcut.com/api/v3/stories/{query.issueKey}/comments",
+              "headers": { "Shortcut-Token": "{token}" },
+              "body": { "text": "Pull request: [{query.pullRequestTitle}]({query.pullRequestUrl})" }
+            }
+          }
+        }
+      ],
+      "keywords": ["shortcut", "stories"],
+      "requires": { "ramu": "2.0.0-alpha.1" }
+    }
+  }
+}

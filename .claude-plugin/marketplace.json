@@ -146,6 +146,38 @@
       }
     },
     {
+      "name": "shortcut-issues",
+      "source": "./plugins/shortcut-issues",
+      "description": "Your open Shortcut stories in Ramu's Work → Issues, with a thread's pull request linked back on its story.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://www.shortcut.com",
+      "category": "productivity",
+      "keywords": [
+        "shortcut",
+        "issues",
+        "stories",
+        "tracker"
+      ],
+      "extensions": {
+        "dev.getramu": {
+          "byRamu": true,
+          "stacks": [],
+          "adds": {
+            "skills": 1,
+            "credentials": [
+              "Shortcut API token"
+            ],
+            "dataSources": [
+              "Shortcut"
+            ]
+          }
+        }
+      }
+    },
+    {
       "name": "meshy",
       "source": "./plugins/meshy",
       "description": "Make textured, rigged and animated 3D models for games with Meshy, on your Meshy API key.",
