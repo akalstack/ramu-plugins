@@ -1,0 +1,48 @@
+{
+  "$schema": "https://getramu.dev/schema/plugin.json",
+  "name": "notion",
+  "version": "1.0.0",
+  "description": "Search, read and write Notion pages and databases through Notion's hosted MCP server, signed in with your Notion account.",
+  "author": {
+    "name": "Akalstack",
+    "url": "https://akalstack.com"
+  },
+  "homepage": "https://developers.notion.com/docs/mcp",
+  "license": "MIT",
+  "keywords": [
+    "notion",
+    "docs",
+    "wiki",
+    "notes",
+    "databases"
+  ],
+  "extensions": {
+    "dev.getramu": {
+      "category": "productivity",
+      "network": [
+        "mcp.notion.com"
+      ],
+      "signals": [],
+      "routines": [
+        {
+          "id": "notion-weekly-changelog",
+          "name": "Weekly changelog to Notion",
+          "description": "Friday afternoons: writes what shipped in this project this week as a Notion page, after you confirm the draft.",
+          "prompt": "Write this week's changelog for this project. Read the commits that landed on the default branch in the last 7 days and the pull requests they came from. Group them into Added, Changed and Fixed, in plain language for teammates, one line each, linking pull requests. Ask me once which Notion page or database the changelog goes under and remember it in the routine's notes. Show me the draft, then create the page with Notion's tools only after I confirm.",
+          "schedule": {
+            "kind": "weekly",
+            "time": "16:00",
+            "weekdays": [
+              5
+            ]
+          },
+          "readOnly": false,
+          "connectors": []
+        }
+      ],
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
+    }
+  }
+}

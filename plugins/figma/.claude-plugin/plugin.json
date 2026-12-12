@@ -1,0 +1,31 @@
+{
+  "$schema": "https://getramu.dev/schema/plugin.json",
+  "name": "figma",
+  "version": "1.0.0",
+  "description": "Turn Figma frames into code with Figma's remote MCP server: design context, variables, screenshots and Code Connect, signed in with your Figma account.",
+  "author": {
+    "name": "Akalstack",
+    "url": "https://akalstack.com"
+  },
+  "homepage": "https://developers.figma.com/docs/figma-mcp-server/",
+  "license": "MIT",
+  "keywords": [
+    "figma",
+    "design",
+    "ui",
+    "tokens",
+    "design-to-code"
+  ],
+  "extensions": {
+    "dev.getramu": {
+      "category": "design",
+      "network": [
+        "mcp.figma.com"
+      ],
+      "signals": [],
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
+    }
+  }
+}

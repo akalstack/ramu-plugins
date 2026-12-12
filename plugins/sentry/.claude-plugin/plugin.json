@@ -1,0 +1,143 @@
+{
+  "$schema": "https://getramu.dev/schema/plugin.json",
+  "name": "sentry",
+  "version": "1.0.0",
+  "description": "Triage Sentry issues and releases: Sentry's hosted MCP server signed in with your Sentry account, and the sentry CLI on an auth token kept on the host.",
+  "author": {
+    "name": "Akalstack",
+    "url": "https://akalstack.com"
+  },
+  "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+  "license": "MIT",
+  "keywords": [
+    "sentry",
+    "errors",
+    "monitoring",
+    "releases",
+    "triage"
+  ],
+  "extensions": {
+    "dev.getramu": {
+      "category": "monitoring",
+      "network": [
+        "sentry.io",
+        "*.sentry.io",
+        "mcp.sentry.dev",
+        "registry.npmjs.org"
+      ],
+      "signals": [
+        "sentry.properties",
+        ".sentryclirc",
+        "sentry.client.config.*",
+        "sentry.server.config.*"
+      ],
+      "connectors": [
+        {
+          "name": "sentry",
+          "label": "Sentry",
+          "description": "Issues, events and releases in Sentry, through the sentry CLI.",
+          "keywords": [
+            "errors",
+            "releases"
+          ],
+          "key": {
+            "id": "token",
+            "label": "Sentry auth token",
+            "env": "SENTRY_AUTH_TOKEN",
+            "kind": "token",
+            "page": "https://sentry.io/settings/account/api/auth-tokens/",
+            "scope": "A user auth token with project:read, event:read and org:read, plus project:releases to create releases"
+          },
+          "skills": [
+            "sentry-triage"
+          ]
+        }
+      ],
+      "cli": {
+        "binaries": [
+          "sentry",
+          "sentry-cli"
+        ],
+        "npx": "sentry",
+        "connector": "sentry",
+        "reads": [
+          [
+            "--version"
+          ],
+          [
+            "--help"
+          ],
+          [
+            "info"
+          ],
+          [
+            "auth",
+            "status"
+          ],
+          [
+            "issue",
+            "list"
+          ],
+          [
+            "issue",
+            "view"
+          ],
+          [
+            "issues",
+            "list"
+          ],
+          [
+            "project",
+            "list"
+          ],
+          [
+            "projects",
+            "list"
+          ],
+          [
+            "release",
+            "list"
+          ],
+          [
+            "releases",
+            "list"
+          ],
+          [
+            "org",
+            "list"
+          ],
+          [
+            "organizations",
+            "list"
+          ]
+        ]
+      },
+      "routines": [
+        {
+          "id": "sentry-morning-triage",
+          "name": "Morning Sentry triage",
+          "description": "Weekday mornings: lists new and regressed Sentry issues for this project since yesterday, grouped by likely cause, with the file each points to.",
+          "prompt": "Triage Sentry for this project. Find the Sentry project that matches this checkout (ask me once if unsure and remember it in the routine's notes). List issues first seen or regressed in the last 24 hours, most users affected first. For each: title, events and users, first seen, the top in-app stack frame mapped to a file in this checkout, and a one-line likely cause. Group duplicates. Don't resolve, ignore or assign anything; end with the two or three worth fixing first.",
+          "schedule": {
+            "kind": "weekly",
+            "time": "09:00",
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "readOnly": true,
+          "connectors": [
+            "sentry"
+          ]
+        }
+      ],
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
+    }
+  }
+}

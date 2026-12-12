@@ -1,0 +1,158 @@
+{
+  "$schema": "https://getramu.dev/schema/plugin.json",
+  "name": "vercel",
+  "version": "1.0.0",
+  "description": "Deploy to Vercel after Deliver, inspect deployments, logs and env vars through the Vercel CLI, and read projects through Vercel's MCP server.",
+  "author": {
+    "name": "Akalstack",
+    "url": "https://akalstack.com"
+  },
+  "homepage": "https://vercel.com/docs/cli",
+  "license": "MIT",
+  "keywords": [
+    "vercel",
+    "deploy",
+    "hosting",
+    "nextjs",
+    "preview"
+  ],
+  "extensions": {
+    "dev.getramu": {
+      "category": "deploy",
+      "network": [
+        "api.vercel.com",
+        "vercel.com",
+        "*.vercel.app",
+        "mcp.vercel.com",
+        "registry.npmjs.org"
+      ],
+      "signals": [
+        "vercel.json",
+        ".vercel"
+      ],
+      "connectors": [
+        {
+          "name": "vercel",
+          "label": "Vercel",
+          "description": "Deployments, projects, domains and environment variables on Vercel, through the Vercel CLI.",
+          "keywords": [
+            "deploy",
+            "hosting"
+          ],
+          "key": {
+            "id": "token",
+            "label": "Vercel token",
+            "env": "VERCEL_TOKEN",
+            "kind": "token",
+            "page": "https://vercel.com/account/tokens",
+            "scope": "A token scoped to the team that owns the project, with an expiry",
+            "account": {
+              "url": "https://api.vercel.com/v2/user",
+              "field": "user.email"
+            }
+          },
+          "skills": [
+            "vercel-deploy"
+          ]
+        }
+      ],
+      "cli": {
+        "binaries": [
+          "vercel"
+        ],
+        "npx": "vercel",
+        "connector": "vercel",
+        "reads": [
+          [
+            "--version"
+          ],
+          [
+            "--help"
+          ],
+          [
+            "whoami"
+          ],
+          [
+            "ls"
+          ],
+          [
+            "list"
+          ],
+          [
+            "inspect"
+          ],
+          [
+            "logs"
+          ],
+          [
+            "project",
+            "ls"
+          ],
+          [
+            "projects",
+            "ls"
+          ],
+          [
+            "env",
+            "ls"
+          ],
+          [
+            "domains",
+            "ls"
+          ],
+          [
+            "dns",
+            "ls"
+          ],
+          [
+            "teams",
+            "ls"
+          ],
+          [
+            "alias",
+            "ls"
+          ],
+          [
+            "certs",
+            "ls"
+          ]
+        ]
+      },
+      "deliverTargets": [
+        {
+          "id": "vercel",
+          "label": "Vercel",
+          "envs": [
+            "preview",
+            "production"
+          ],
+          "start": {
+            "preview": [
+              "deploy",
+              "--yes"
+            ],
+            "production": [
+              "deploy",
+              "--prod",
+              "--yes"
+            ]
+          },
+          "url": "(https://[\\w.-]+\\.vercel\\.app)",
+          "deployment": "(https://[\\w.-]+\\.vercel\\.app)",
+          "health": {
+            "path": "/"
+          },
+          "rollback": {
+            "production": [
+              "rollback",
+              "{deployment}"
+            ]
+          }
+        }
+      ],
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
+    }
+  }
+}

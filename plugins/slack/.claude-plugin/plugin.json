@@ -1,0 +1,114 @@
+{
+  "$schema": "https://getramu.dev/schema/plugin.json",
+  "name": "slack",
+  "version": "1.0.0",
+  "description": "Search, read and post in Slack through Slack's MCP server, signed in as you through your workspace's own Slack app.",
+  "author": {
+    "name": "Akalstack",
+    "url": "https://akalstack.com"
+  },
+  "homepage": "https://docs.slack.dev/ai/mcp-server/",
+  "license": "MIT",
+  "keywords": [
+    "slack",
+    "chat",
+    "messages",
+    "channels"
+  ],
+  "extensions": {
+    "dev.getramu": {
+      "category": "productivity",
+      "network": [
+        "slack.com",
+        "mcp.slack.com"
+      ],
+      "signals": [],
+      "connectors": [
+        {
+          "name": "slack",
+          "label": "Slack",
+          "description": "Search messages and files, read channels and threads, and post as you.",
+          "keywords": [
+            "chat",
+            "messages"
+          ],
+          "key": {
+            "id": "user",
+            "label": "Slack sign-in",
+            "env": "SLACK_USER_TOKEN",
+            "kind": "sign-in",
+            "page": "https://api.slack.com/apps",
+            "scope": "An internal Slack app with the user scopes below and the redirect URL http://localhost:7417/plugin/callback",
+            "signIn": {
+              "authorizeUrl": "https://slack.com/oauth/v2_user/authorize",
+              "tokenUrl": "https://slack.com/api/oauth.v2.user.access",
+              "scopes": [
+                "search:read.public",
+                "search:read.private",
+                "search:read.im",
+                "search:read.mpim",
+                "search:read.files",
+                "search:read.users",
+                "channels:history",
+                "groups:history",
+                "im:history",
+                "mpim:history",
+                "channels:read",
+                "groups:read",
+                "im:read",
+                "mpim:read",
+                "users:read",
+                "files:read",
+                "canvases:read",
+                "chat:write"
+              ],
+              "clientPage": "https://api.slack.com/apps",
+              "clientSecret": true,
+              "account": {
+                "url": "https://slack.com/api/auth.test",
+                "field": "user"
+              }
+            }
+          },
+          "servers": {
+            "slack": {
+              "url": "https://mcp.slack.com/mcp",
+              "headers": {
+                "Authorization": "Bearer ${SLACK_USER_TOKEN}"
+              }
+            }
+          },
+          "skills": [
+            "slack-in-threads"
+          ]
+        }
+      ],
+      "routines": [
+        {
+          "id": "slack-standup",
+          "name": "Post my standup to Slack",
+          "description": "Weekday mornings: drafts a standup from yesterday's commits and pull requests in this project, and posts it after you confirm.",
+          "prompt": "Draft my standup for this project. Read what I did since the previous workday from this checkout's git log (my commits) and my pull requests through the Git host, and what is next from open pull requests and the current branch. Write three short sections: Yesterday, Today, Blockers (say 'None' when there are none). Ask me which Slack channel to post in the first time, then remember it in the routine's notes. Show me the draft and post it with Slack's tools only after I confirm.",
+          "schedule": {
+            "kind": "weekly",
+            "time": "09:15",
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "readOnly": false,
+          "connectors": [
+            "slack"
+          ]
+        }
+      ],
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
+    }
+  }
+}

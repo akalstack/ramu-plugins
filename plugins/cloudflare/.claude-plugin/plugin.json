@@ -1,0 +1,179 @@
+{
+  "$schema": "https://getramu.dev/schema/plugin.json",
+  "name": "cloudflare",
+  "version": "1.0.0",
+  "description": "Deploy Workers after Deliver with Wrangler, and manage your Cloudflare account through Cloudflare's MCP server, on one API token kept on the host.",
+  "author": {
+    "name": "Akalstack",
+    "url": "https://akalstack.com"
+  },
+  "homepage": "https://developers.cloudflare.com/workers/wrangler/",
+  "license": "MIT",
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "wrangler",
+    "deploy",
+    "pages",
+    "r2",
+    "d1"
+  ],
+  "extensions": {
+    "dev.getramu": {
+      "category": "deploy",
+      "network": [
+        "api.cloudflare.com",
+        "dash.cloudflare.com",
+        "mcp.cloudflare.com",
+        "docs.mcp.cloudflare.com",
+        "*.workers.dev",
+        "registry.npmjs.org"
+      ],
+      "signals": [
+        "wrangler.toml",
+        "wrangler.json",
+        "wrangler.jsonc"
+      ],
+      "connectors": [
+        {
+          "name": "cloudflare",
+          "label": "Cloudflare",
+          "description": "Workers, storage, DNS and the rest of your Cloudflare account, through Wrangler and Cloudflare's MCP server.",
+          "keywords": [
+            "workers",
+            "wrangler"
+          ],
+          "key": {
+            "id": "token",
+            "label": "Cloudflare API token",
+            "env": "CLOUDFLARE_API_TOKEN",
+            "kind": "token",
+            "page": "https://dash.cloudflare.com/profile/api-tokens",
+            "scope": "An API token from the \"Edit Cloudflare Workers\" template, limited to one account",
+            "fields": [
+              {
+                "id": "account",
+                "label": "Account ID",
+                "env": "CLOUDFLARE_ACCOUNT_ID",
+                "kind": "text"
+              }
+            ],
+            "account": {
+              "url": "https://api.cloudflare.com/client/v4/user/tokens/verify",
+              "field": "result.id"
+            }
+          },
+          "servers": {
+            "cloudflare": {
+              "url": "https://mcp.cloudflare.com/mcp",
+              "headers": {
+                "Authorization": "Bearer ${CLOUDFLARE_API_TOKEN}"
+              }
+            }
+          },
+          "skills": [
+            "cloudflare-workers"
+          ]
+        }
+      ],
+      "cli": {
+        "binaries": [
+          "wrangler"
+        ],
+        "npx": "wrangler",
+        "connector": "cloudflare",
+        "reads": [
+          [
+            "--version"
+          ],
+          [
+            "--help"
+          ],
+          [
+            "whoami"
+          ],
+          [
+            "deployments",
+            "list"
+          ],
+          [
+            "deployments",
+            "status"
+          ],
+          [
+            "versions",
+            "list"
+          ],
+          [
+            "versions",
+            "view"
+          ],
+          [
+            "d1",
+            "list"
+          ],
+          [
+            "d1",
+            "info"
+          ],
+          [
+            "kv",
+            "namespace",
+            "list"
+          ],
+          [
+            "r2",
+            "bucket",
+            "list"
+          ],
+          [
+            "queues",
+            "list"
+          ],
+          [
+            "secret",
+            "list"
+          ]
+        ]
+      },
+      "deliverTargets": [
+        {
+          "id": "cloudflare",
+          "label": "Cloudflare",
+          "envs": [
+            "preview",
+            "production"
+          ],
+          "start": {
+            "preview": [
+              "versions",
+              "upload",
+              "--message",
+              "Uploaded from Ramu ({ref})"
+            ],
+            "production": [
+              "deploy",
+              "--message",
+              "Deployed from Ramu ({ref})"
+            ]
+          },
+          "url": "(https://[\\w.-]+\\.(?:workers\\.dev|pages\\.dev)|https://(?:www\\.)?[\\w-]+\\.(?:com|dev))",
+          "deployment": "Version ID:\\s*([0-9a-f-]{36})",
+          "health": {
+            "path": "/"
+          },
+          "rollback": {
+            "production": [
+              "rollback",
+              "--message",
+              "Rolled back from Ramu"
+            ]
+          }
+        }
+      ],
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
+    }
+  }
+}
