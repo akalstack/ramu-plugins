@@ -1,7 +1,7 @@
 {
   "$schema": "https://getramu.dev/schema/plugin.json",
   "name": "godot",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Build, check and export Godot 4 games through the godot command, including a web export that publishes like any static site.",
   "author": {
     "name": "Akalstack",
@@ -9,14 +9,48 @@
   },
   "homepage": "https://godotengine.org",
   "license": "MIT",
-  "keywords": ["godot", "game", "engine", "gdscript", "3d", "2d", "export"],
+  "keywords": [
+    "godot",
+    "game",
+    "engine",
+    "gdscript",
+    "3d",
+    "2d",
+    "export"
+  ],
   "extensions": {
     "dev.getramu": {
+      "category": "development",
+      "network": [],
+      "signals": [
+        "project.godot"
+      ],
       "cli": {
-        "binaries": ["godot", "godot4"],
-        "reads": [["--version"], ["--help"], ["--headless", "--check-only"], ["--headless", "--quit", "--check-only"]]
+        "binaries": [
+          "godot",
+          "godot4"
+        ],
+        "reads": [
+          [
+            "--version"
+          ],
+          [
+            "--help"
+          ],
+          [
+            "--headless",
+            "--check-only"
+          ],
+          [
+            "--headless",
+            "--quit",
+            "--check-only"
+          ]
+        ]
       },
-      "keywords": ["godot", "game"]
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
     }
   }
 }

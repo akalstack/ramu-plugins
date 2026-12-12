@@ -1,8 +1,8 @@
 {
   "$schema": "https://getramu.dev/schema/plugin.json",
   "name": "fly-cli",
-  "version": "1.1.0",
-  "description": "Launch and deploy apps on Fly.io through flyctl, signed in with a token kept on the host.",
+  "version": "2.0.0",
+  "description": "Launch and deploy apps on Fly.io through flyctl, signed in with a Fly.io token kept on the host.",
   "author": {
     "name": "Akalstack",
     "url": "https://akalstack.com"
@@ -17,14 +17,36 @@
   ],
   "extensions": {
     "dev.getramu": {
-      "credentials": [
+      "category": "deploy",
+      "network": [
+        "api.fly.io",
+        "api.machines.dev",
+        "registry.fly.io",
+        "fly.io"
+      ],
+      "signals": [
+        "fly.toml"
+      ],
+      "connectors": [
         {
-          "id": "token",
-          "label": "Fly.io token",
-          "env": "FLY_API_TOKEN",
-          "kind": "token",
-          "page": "https://fly.io/dashboard/personal/tokens",
-          "scope": "An organization deploy token (fly tokens create org), or a personal token"
+          "name": "fly",
+          "label": "Fly.io",
+          "description": "Apps, Machines, Postgres and deploys on Fly.io, through flyctl.",
+          "keywords": [
+            "flyio",
+            "flyctl"
+          ],
+          "key": {
+            "id": "token",
+            "label": "Fly.io token",
+            "env": "FLY_API_TOKEN",
+            "kind": "token",
+            "page": "https://fly.io/dashboard/personal/tokens",
+            "scope": "An organization deploy token (fly tokens create org), or a personal token"
+          },
+          "skills": [
+            "fly-deploy"
+          ]
         }
       ],
       "cli": {
@@ -122,16 +144,12 @@
             "mpg",
             "status"
           ]
-        ]
+        ],
+        "connector": "fly"
       },
-      "stacks": [
-        "go",
-        "rails"
-      ],
-      "keywords": [
-        "fly",
-        "deploy"
-      ]
+      "requires": {
+        "ramu": ">=1.1.0"
+      }
     }
   }
 }

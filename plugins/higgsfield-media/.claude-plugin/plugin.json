@@ -1,103 +1,35 @@
 {
   "$schema": "https://getramu.dev/schema/plugin.json",
   "name": "higgsfield-media",
-  "version": "1.1.0",
-  "description": "Make video, images, audio and more with Higgsfield's own MCP server, signed in with your Higgsfield account.",
+  "version": "2.0.0",
+  "description": "Make video, images, speech, music and sound effects with Higgsfield's own MCP server, signed in with your Higgsfield account.",
   "author": {
     "name": "Akalstack",
     "url": "https://akalstack.com"
   },
   "homepage": "https://higgsfield.ai/mcp",
   "license": "MIT",
-  "keywords": ["higgsfield", "video", "image", "audio", "voice", "upscale", "ai-video"],
+  "keywords": [
+    "higgsfield",
+    "video",
+    "image",
+    "audio",
+    "voice",
+    "upscale",
+    "ai-video"
+  ],
   "extensions": {
     "dev.getramu": {
-      "accounts": [
-        {
-          "server": "higgsfield",
-          "label": "Higgsfield account"
-        }
+      "category": "media",
+      "network": [
+        "mcp.higgsfield.ai",
+        "*.higgsfield.ai",
+        "d2ol7oe51mr4n9.cloudfront.net",
+        "d8j0ntlcm91z4.cloudfront.net"
       ],
-      "abilities": {
-        "image_generation": {
-          "server": "higgsfield",
-          "tool": "generate_image",
-          "status": "job_status",
-          "balance": "balance",
-          "params": "params",
-          "arguments": {
-            "model": "gpt_image_2_6"
-          },
-          "downloads": [
-            "https://*.higgsfield.ai",
-            "https://d2ol7oe51mr4n9.cloudfront.net",
-            "https://d8j0ntlcm91z4.cloudfront.net"
-          ]
-        },
-        "speech": {
-          "server": "higgsfield",
-          "tool": "generate_audio",
-          "status": "job_status",
-          "balance": "balance",
-          "params": "params",
-          "arguments": {
-            "model": "seed_audio"
-          },
-          "downloads": [
-            "https://*.higgsfield.ai",
-            "https://d2ol7oe51mr4n9.cloudfront.net",
-            "https://d8j0ntlcm91z4.cloudfront.net"
-          ]
-        },
-        "music": {
-          "server": "higgsfield",
-          "tool": "generate_audio",
-          "status": "job_status",
-          "balance": "balance",
-          "params": "params",
-          "arguments": {
-            "model": "suno_music"
-          },
-          "downloads": [
-            "https://*.higgsfield.ai",
-            "https://d2ol7oe51mr4n9.cloudfront.net",
-            "https://d8j0ntlcm91z4.cloudfront.net"
-          ]
-        },
-        "sound_effect": {
-          "server": "higgsfield",
-          "tool": "generate_audio",
-          "status": "job_status",
-          "balance": "balance",
-          "params": "params",
-          "arguments": {
-            "model": "mirelo_text_to_audio"
-          },
-          "downloads": [
-            "https://*.higgsfield.ai",
-            "https://d2ol7oe51mr4n9.cloudfront.net",
-            "https://d8j0ntlcm91z4.cloudfront.net"
-          ]
-        },
-        "video_generation": {
-          "server": "higgsfield",
-          "tool": "generate_video",
-          "status": "job_status",
-          "balance": "balance",
-          "params": "params",
-          "arguments": {
-            "model": "seedance_2_5"
-          },
-          "downloads": [
-            "https://*.higgsfield.ai",
-            "https://d2ol7oe51mr4n9.cloudfront.net",
-            "https://d8j0ntlcm91z4.cloudfront.net"
-          ]
-        }
-      },
-      "keywords": ["video", "image", "audio", "higgsfield"],
+      "signals": [],
       "requires": {
-        "ramu": "0.1.0-alpha.24"
+        "ramu": ">=1.1.0"
       }
     }
   }
