@@ -5,14 +5,14 @@
     "url": "https://akalstack.com"
   },
   "metadata": {
-    "description": "Plugins for Ramu, listed on getramu.dev/plugins. The same file works as a Claude Code marketplace."
+    "description": "Ramu's plugin index, listed on getramu.dev/plugins. Folders in plugins/ are Ramu official; other entries are pinned to a commit signed by their author. The same file works as a Claude Code marketplace."
   },
   "plugins": [
     {
       "name": "fly-cli",
       "source": "./plugins/fly-cli",
-      "description": "Launch and deploy apps on Fly.io through flyctl, signed in with a token kept on the host.",
-      "version": "1.1.0",
+      "description": "Launch and deploy apps on Fly.io through flyctl, signed in with a Fly.io token kept on the host.",
+      "version": "2.0.0",
       "author": {
         "name": "Akalstack"
       },
@@ -26,21 +26,138 @@
       ],
       "extensions": {
         "dev.getramu": {
-          "byRamu": true,
-          "stacks": [
-            "go",
-            "rails"
+          "signals": [
+            "fly.toml"
           ],
-          "companionFrom": {
-            "name": "fly",
-            "index": "https://github.com/superfly/skills"
-          },
           "adds": {
-            "skills": 1,
-            "credentials": [
-              "Fly.io token"
+            "connectors": [
+              "Fly.io"
             ],
+            "skills": 1,
             "cli": "fly"
+          }
+        }
+      }
+    },
+    {
+      "name": "vercel",
+      "source": "./plugins/vercel",
+      "description": "Deploy to Vercel after Deliver, inspect deployments, logs and env vars through the Vercel CLI, and read projects through Vercel's MCP server.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://vercel.com/docs/cli",
+      "category": "deploy",
+      "keywords": [
+        "vercel",
+        "deploy",
+        "hosting",
+        "nextjs",
+        "preview"
+      ],
+      "extensions": {
+        "dev.getramu": {
+          "signals": [
+            "vercel.json",
+            ".vercel"
+          ],
+          "adds": {
+            "connectors": [
+              "Vercel"
+            ],
+            "skills": 1,
+            "mcpServers": [
+              "vercel"
+            ],
+            "cli": "vercel",
+            "deliverTargets": [
+              "Vercel"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "cloudflare",
+      "source": "./plugins/cloudflare",
+      "description": "Deploy Workers after Deliver with Wrangler, and manage your Cloudflare account through Cloudflare's MCP server, on one API token kept on the host.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://developers.cloudflare.com/workers/wrangler/",
+      "category": "deploy",
+      "keywords": [
+        "cloudflare",
+        "workers",
+        "wrangler",
+        "deploy",
+        "pages",
+        "r2",
+        "d1"
+      ],
+      "extensions": {
+        "dev.getramu": {
+          "signals": [
+            "wrangler.toml",
+            "wrangler.json",
+            "wrangler.jsonc"
+          ],
+          "adds": {
+            "connectors": [
+              "Cloudflare"
+            ],
+            "skills": 1,
+            "mcpServers": [
+              "cloudflare",
+              "cloudflare-docs"
+            ],
+            "cli": "wrangler",
+            "deliverTargets": [
+              "Cloudflare"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "sentry",
+      "source": "./plugins/sentry",
+      "description": "Triage Sentry issues and releases: Sentry's hosted MCP server signed in with your Sentry account, and the sentry CLI on an auth token kept on the host.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+      "category": "monitoring",
+      "keywords": [
+        "sentry",
+        "errors",
+        "monitoring",
+        "releases",
+        "triage"
+      ],
+      "extensions": {
+        "dev.getramu": {
+          "signals": [
+            "sentry.properties",
+            ".sentryclirc",
+            "sentry.client.config.*",
+            "sentry.server.config.*"
+          ],
+          "adds": {
+            "connectors": [
+              "Sentry"
+            ],
+            "skills": 1,
+            "mcpServers": [
+              "sentry"
+            ],
+            "cli": "sentry",
+            "routines": [
+              "Morning Sentry triage"
+            ]
           }
         }
       }
@@ -48,46 +165,42 @@
     {
       "name": "grafana-data",
       "source": "./plugins/grafana-data",
-      "description": "Read Grafana data sources in Ramu dashboards with a Viewer service account token.",
-      "version": "1.1.0",
+      "description": "Query Grafana metrics, logs and dashboards through Grafana's own MCP servers: the hosted one for Grafana Cloud, or mcp-grafana for any Grafana.",
+      "version": "2.0.0",
       "author": {
         "name": "Akalstack"
       },
-      "homepage": "https://grafana.com",
-      "category": "data",
+      "homepage": "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/",
+      "category": "monitoring",
       "keywords": [
         "grafana",
         "prometheus",
+        "loki",
         "metrics",
         "observability",
         "dashboard"
       ],
       "extensions": {
         "dev.getramu": {
-          "byRamu": true,
-          "stacks": [],
           "adds": {
             "skills": 1,
-            "credentials": [
-              "Grafana service account token"
-            ],
-            "dataSources": [
-              "Grafana"
+            "mcpServers": [
+              "grafana-cloud",
+              "grafana"
             ]
-          },
-          "companion": "grafana-mcp"
+          }
         }
       }
     },
     {
       "name": "amplitude-data",
       "source": "./plugins/amplitude-data",
-      "description": "Read Amplitude event counts in Ramu dashboards with a project's API key and secret key.",
-      "version": "1.1.0",
+      "description": "Ask Amplitude about events, charts and users through Amplitude's hosted MCP server, signed in with your Amplitude account (US or EU).",
+      "version": "2.0.0",
       "author": {
         "name": "Akalstack"
       },
-      "homepage": "https://amplitude.com",
+      "homepage": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
       "category": "data",
       "keywords": [
         "amplitude",
@@ -97,125 +210,103 @@
       ],
       "extensions": {
         "dev.getramu": {
-          "byRamu": true,
-          "stacks": [],
           "adds": {
             "skills": 1,
-            "credentials": [
-              "Amplitude API key"
-            ],
-            "dataSources": [
-              "Amplitude"
-            ]
-          },
-          "companion": "amplitude"
-        }
-      }
-    },
-    {
-      "name": "salesforce-data",
-      "source": "./plugins/salesforce-data",
-      "description": "Read Salesforce records with SOQL in Ramu dashboards, through your own connected app's sign-in.",
-      "version": "1.1.0",
-      "author": {
-        "name": "Akalstack"
-      },
-      "homepage": "https://www.salesforce.com",
-      "category": "data",
-      "keywords": [
-        "salesforce",
-        "crm",
-        "soql",
-        "opportunities"
-      ],
-      "extensions": {
-        "dev.getramu": {
-          "byRamu": true,
-          "stacks": [],
-          "adds": {
-            "skills": 1,
-            "credentials": [
-              "Salesforce"
-            ],
-            "dataSources": [
-              "Salesforce"
-            ]
-          },
-          "companion": "salesforce-development"
-        }
-      }
-    },
-    {
-      "name": "meshy",
-      "source": "./plugins/meshy",
-      "description": "Make textured, rigged and animated 3D models for games with Meshy, on your Meshy API key.",
-      "version": "1.1.0",
-      "author": {
-        "name": "Akalstack"
-      },
-      "homepage": "https://www.meshy.ai",
-      "category": "media",
-      "keywords": [
-        "meshy",
-        "3d",
-        "model",
-        "game",
-        "glb",
-        "rigging",
-        "animation"
-      ],
-      "extensions": {
-        "dev.getramu": {
-          "byRamu": true,
-          "stacks": [],
-          "companionFrom": {
-            "name": "meshy-3d-generation",
-            "index": "https://github.com/meshy-dev/meshy-3d-agent"
-          },
-          "adds": {
-            "skills": 1,
-            "mcpServers": 1,
-            "credentials": [
-              "Meshy API key"
-            ],
-            "abilities": [
-              "model_3d"
+            "mcpServers": [
+              "amplitude",
+              "amplitude-eu"
             ]
           }
         }
       }
     },
     {
-      "name": "tripo",
-      "source": "./plugins/tripo",
-      "description": "Make 3D models for games with Tripo's own MCP tools from a description or a picture, and rig, animate, texture and convert them, on your Tripo API key.",
-      "version": "1.2.0",
+      "name": "slack",
+      "source": "./plugins/slack",
+      "description": "Search, read and post in Slack through Slack's MCP server, signed in as you through your workspace's own Slack app.",
+      "version": "1.0.0",
       "author": {
         "name": "Akalstack"
       },
-      "homepage": "https://www.tripo3d.ai",
-      "category": "media",
+      "homepage": "https://docs.slack.dev/ai/mcp-server/",
+      "category": "productivity",
       "keywords": [
-        "tripo",
-        "3d",
-        "model",
-        "game",
-        "glb",
-        "image-to-3d",
-        "animation"
+        "slack",
+        "chat",
+        "messages",
+        "channels"
       ],
       "extensions": {
         "dev.getramu": {
-          "byRamu": true,
-          "stacks": [],
+          "adds": {
+            "connectors": [
+              "Slack"
+            ],
+            "skills": 1,
+            "mcpServers": [
+              "slack"
+            ],
+            "routines": [
+              "Post my standup to Slack"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "notion",
+      "source": "./plugins/notion",
+      "description": "Search, read and write Notion pages and databases through Notion's hosted MCP server, signed in with your Notion account.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://developers.notion.com/docs/mcp",
+      "category": "productivity",
+      "keywords": [
+        "notion",
+        "docs",
+        "wiki",
+        "notes",
+        "databases"
+      ],
+      "extensions": {
+        "dev.getramu": {
           "adds": {
             "skills": 1,
-            "mcpServers": 1,
-            "credentials": [
-              "Tripo API key"
+            "mcpServers": [
+              "notion"
             ],
-            "abilities": [
-              "model_3d"
+            "routines": [
+              "Weekly changelog to Notion"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "figma",
+      "source": "./plugins/figma",
+      "description": "Turn Figma frames into code with Figma's remote MCP server: design context, variables, screenshots and Code Connect, signed in with your Figma account.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://developers.figma.com/docs/figma-mcp-server/",
+      "category": "design",
+      "keywords": [
+        "figma",
+        "design",
+        "ui",
+        "tokens",
+        "design-to-code"
+      ],
+      "extensions": {
+        "dev.getramu": {
+          "adds": {
+            "skills": 1,
+            "mcpServers": [
+              "figma"
             ]
           }
         }
@@ -224,8 +315,8 @@
     {
       "name": "higgsfield-media",
       "source": "./plugins/higgsfield-media",
-      "description": "Make video, images, audio and more with Higgsfield's own MCP server, signed in with your Higgsfield account.",
-      "version": "1.1.0",
+      "description": "Make video, images, speech, music and sound effects with Higgsfield's own MCP server, signed in with your Higgsfield account.",
+      "version": "2.0.0",
       "author": {
         "name": "Akalstack"
       },
@@ -242,24 +333,70 @@
       ],
       "extensions": {
         "dev.getramu": {
-          "byRamu": true,
-          "stacks": [],
-          "companionFrom": {
-            "name": "higgsfield",
-            "index": "https://github.com/higgsfield-ai/skills"
-          },
           "adds": {
             "skills": 1,
-            "mcpServers": 1,
-            "accounts": [
-              "Higgsfield account"
-            ],
-            "abilities": [
-              "image_generation",
-              "speech",
-              "music",
-              "sound_effect",
-              "video_generation"
+            "mcpServers": [
+              "higgsfield"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "meshy",
+      "source": "./plugins/meshy",
+      "description": "Make textured, rigged and animated 3D models for games with Meshy's hosted MCP server, signed in with your Meshy account.",
+      "version": "2.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://www.meshy.ai",
+      "category": "media",
+      "keywords": [
+        "meshy",
+        "3d",
+        "model",
+        "game",
+        "glb",
+        "rigging",
+        "animation"
+      ],
+      "extensions": {
+        "dev.getramu": {
+          "adds": {
+            "skills": 1,
+            "mcpServers": [
+              "meshy"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "tripo",
+      "source": "./plugins/tripo",
+      "description": "Make 3D models for games with Tripo's own MCP tools from a description or a picture, and rig, animate, texture and convert them, on your Tripo API key.",
+      "version": "2.0.0",
+      "author": {
+        "name": "Akalstack"
+      },
+      "homepage": "https://developers.tripo3d.ai/en/docs/cli",
+      "category": "media",
+      "keywords": [
+        "tripo",
+        "3d",
+        "model",
+        "game",
+        "glb",
+        "image-to-3d",
+        "animation"
+      ],
+      "extensions": {
+        "dev.getramu": {
+          "adds": {
+            "skills": 1,
+            "mcpServers": [
+              "tripo"
             ]
           }
         }
@@ -269,12 +406,12 @@
       "name": "godot",
       "source": "./plugins/godot",
       "description": "Build, check and export Godot 4 games through the godot command, including a web export that publishes like any static site.",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": {
         "name": "Akalstack"
       },
       "homepage": "https://godotengine.org",
-      "category": "games",
+      "category": "development",
       "keywords": [
         "godot",
         "game",
@@ -286,8 +423,9 @@
       ],
       "extensions": {
         "dev.getramu": {
-          "byRamu": true,
-          "stacks": [],
+          "signals": [
+            "project.godot"
+          ],
           "adds": {
             "skills": 1,
             "cli": "godot"
