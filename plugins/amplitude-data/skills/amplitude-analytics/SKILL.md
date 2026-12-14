@@ -13,3 +13,4 @@ Amplitude's hosted MCP server comes in two regions: `amplitude` (`https://mcp.am
 4. **Funnels and retention.** Name the steps in order and the conversion window. Note when a step's event changed name or started recently, which can make a drop look real.
 5. **People's data.** Look up individual users only when the person asks for a specific user, and don't copy personal data into files or pull requests.
 6. Creating or changing charts, dashboards or cohorts asks the person first.
+7. Amplitude's own `analyze-chart` skill comes with this plugin. Follow it to explain why a chart moved.

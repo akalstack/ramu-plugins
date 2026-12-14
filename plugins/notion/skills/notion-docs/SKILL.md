@@ -12,3 +12,4 @@ Notion's hosted MCP server is connected as `notion`, signed in with the person's
 3. **Writing changes the team's docs.** Draft new pages and edits, show them, and write only after the person confirms. Add to a page rather than rewriting it, and never delete pages or database rows unless asked by name.
 4. **Databases.** Read a database's properties before adding a row, and fill them with the values it already uses (status names, people, dates) instead of inventing new ones.
 5. Keep Notion's Markdown simple: headings, lists, checkboxes, code blocks and links all come through; complex layouts may not.
+6. Notion's own knowledge capture and meeting preparation skills come with this plugin. Follow them for those tasks; the confirmation rules above still apply.

@@ -17,3 +17,4 @@ If neither answers, say which one fits the person's Grafana and where to sign in
 3. **Show your query.** Quote the PromQL, LogQL or SQL you ran with its time range, so the person can paste it into Grafana, and link the dashboard or Explore view when the tools give one.
 4. **Incidents.** For an alert, read the alert rule and its recent state, then the related metrics and logs around when it fired, and line them up with recent deploys in this project's history before suggesting a cause.
 5. **Read-only by default.** Creating or changing dashboards, alert rules or annotations asks the person first.
+6. Grafana's own `grafana-mcp-tools` skill comes with this plugin and lists what the `grafana` server can do.

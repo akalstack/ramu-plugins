@@ -12,7 +12,7 @@
       "name": "fly-cli",
       "source": "./plugins/fly-cli",
       "description": "Launch and deploy apps on Fly.io through flyctl, signed in with a Fly.io token kept on the host.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -33,8 +33,11 @@
             "connectors": [
               "Fly.io"
             ],
-            "skills": 1,
-            "cli": "fly"
+            "skills": 2,
+            "cli": "fly",
+            "mcpServers": [
+              "fly"
+            ]
           }
         }
       }
@@ -43,7 +46,7 @@
       "name": "vercel",
       "source": "./plugins/vercel",
       "description": "Deploy to Vercel after Deliver, inspect deployments, logs and env vars through the Vercel CLI, and read projects through Vercel's MCP server.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -66,7 +69,7 @@
             "connectors": [
               "Vercel"
             ],
-            "skills": 1,
+            "skills": 2,
             "mcpServers": [
               "vercel"
             ],
@@ -82,7 +85,7 @@
       "name": "cloudflare",
       "source": "./plugins/cloudflare",
       "description": "Deploy Workers after Deliver with Wrangler, and manage your Cloudflare account through Cloudflare's MCP server, on one API token kept on the host.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -108,7 +111,7 @@
             "connectors": [
               "Cloudflare"
             ],
-            "skills": 1,
+            "skills": 3,
             "mcpServers": [
               "cloudflare",
               "cloudflare-docs"
@@ -125,7 +128,7 @@
       "name": "sentry",
       "source": "./plugins/sentry",
       "description": "Triage Sentry issues and releases: Sentry's hosted MCP server signed in with your Sentry account, and the sentry CLI on an auth token kept on the host.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -150,7 +153,7 @@
             "connectors": [
               "Sentry"
             ],
-            "skills": 1,
+            "skills": 2,
             "mcpServers": [
               "sentry"
             ],
@@ -166,7 +169,7 @@
       "name": "grafana-data",
       "source": "./plugins/grafana-data",
       "description": "Query Grafana metrics, logs and dashboards through Grafana's own MCP servers: the hosted one for Grafana Cloud, or mcp-grafana for any Grafana.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -183,7 +186,7 @@
       "extensions": {
         "dev.getramu": {
           "adds": {
-            "skills": 1,
+            "skills": 2,
             "mcpServers": [
               "grafana-cloud",
               "grafana"
@@ -196,7 +199,7 @@
       "name": "amplitude-data",
       "source": "./plugins/amplitude-data",
       "description": "Ask Amplitude about events, charts and users through Amplitude's hosted MCP server, signed in with your Amplitude account (US or EU).",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -211,7 +214,7 @@
       "extensions": {
         "dev.getramu": {
           "adds": {
-            "skills": 1,
+            "skills": 2,
             "mcpServers": [
               "amplitude",
               "amplitude-eu"
@@ -257,7 +260,7 @@
       "name": "notion",
       "source": "./plugins/notion",
       "description": "Search, read and write Notion pages and databases through Notion's hosted MCP server, signed in with your Notion account.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -273,7 +276,7 @@
       "extensions": {
         "dev.getramu": {
           "adds": {
-            "skills": 1,
+            "skills": 3,
             "mcpServers": [
               "notion"
             ],

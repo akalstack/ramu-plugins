@@ -1,7 +1,7 @@
 {
   "$schema": "https://getramu.dev/schema/plugin.json",
   "name": "amplitude-data",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Ask Amplitude about events, charts and users through Amplitude's hosted MCP server, signed in with your Amplitude account (US or EU).",
   "author": {
     "name": "Akalstack",
@@ -17,6 +17,9 @@
   ],
   "extensions": {
     "dev.getramu": {
+      "officialSkills": [
+        { "repo": "amplitude/mcp-marketplace", "commit": "0ad8ebf94f346f8ec4109d73e76b04176826e8c1", "path": "plugins/amplitude/skills/analyze-chart" }
+      ],
       "category": "data",
       "network": [
         "mcp.amplitude.com",

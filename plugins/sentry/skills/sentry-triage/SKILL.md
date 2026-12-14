@@ -15,3 +15,4 @@ Two ways in, both read-only until the person asks for more:
 3. **Reproduce, then fix.** Write a failing test from the event's inputs when you can, then fix the cause, not the symptom. Say in the pull request which Sentry issue it fixes and link it.
 4. **Don't change Sentry on your own.** Resolving, ignoring, assigning or deleting issues, and creating releases, ask the person first. `Fixes <SHORT-ID>` in a commit message resolves the issue when the release ships, if the project has Sentry's commit integration.
 5. **Releases.** When the project uploads source maps or creates releases in CI, read that setup before changing it; `["release", "list"]` shows what Sentry knows.
+6. Sentry's own `sentry-debug-issue` skill comes with this plugin. Follow it for one issue's investigation; the approval rules above still apply.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://getramu.dev/schema/plugin.json",
   "name": "grafana-data",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Query Grafana metrics, logs and dashboards through Grafana's own MCP servers: the hosted one for Grafana Cloud, or mcp-grafana for any Grafana.",
   "author": {
     "name": "Akalstack",
@@ -19,6 +19,9 @@
   ],
   "extensions": {
     "dev.getramu": {
+      "officialSkills": [
+        { "repo": "grafana/ai-marketplace", "commit": "d14f37987efe7e573ee1352c9b0cf397a8424087", "path": "plugins/grafana-mcp/skills/grafana-mcp-tools" }
+      ],
       "category": "monitoring",
       "network": [
         "mcp.grafana.com",

@@ -18,3 +18,4 @@ Run the Vercel CLI through `platform_cli` with `platform: "vercel"`, signed in w
 4. **Environment variables.** `["env", "ls"]` lists names per environment. `["env", "add", "NAME", "production"]` asks first; never echo a value or write one into the repository, and don't run `env pull` into a tracked file.
 5. **When a deploy fails,** read the build output it printed, then `["inspect", "<url>", "--logs"]`. Fix the cause in the code; a production rollback is `["rollback", "<deployment url>"]` (asks first).
 6. Vercel's MCP server (`vercel`) reads projects, deployments and docs without a project folder. Some clients can't sign in to it yet; the CLI does everything above without it.
+7. Vercel's own `vercel-cli` skill comes with this plugin. Follow its references, but run every `vercel` command it gives through `platform_cli` as above, and don't install the CLI or sign in yourself.

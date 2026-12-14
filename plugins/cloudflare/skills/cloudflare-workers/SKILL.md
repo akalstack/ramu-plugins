@@ -14,3 +14,4 @@ Run Wrangler through `platform_cli` with `platform: "cloudflare"`, signed in wit
 5. **Secrets.** `["secret", "put", "NAME"]` asks first and reads the value from the person; list names with `["secret", "list"]`. Never echo a value.
 6. **Rollback.** `["rollback", "--message", "<why>"]` returns production to the version before the latest (asks first).
 7. **Cloudflare's MCP servers.** `cloudflare` (signed in with the same token) reaches the rest of the account: DNS, zones, Workers settings, analytics. `cloudflare-docs` searches Cloudflare's documentation; read it before using a product you don't know well.
+8. Cloudflare's own `wrangler` and `workers-best-practices` skills come with this plugin. Follow their references, but run every Wrangler command they give through `platform_cli` as above.
