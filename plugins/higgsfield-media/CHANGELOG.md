@@ -1,5 +1,5 @@
 # Changelog
 
-## 2.0.0
+## 1.0.0
 
-Ramu no longer maps media tools to plugins. Higgsfield's MCP server is used directly, and the skill says which tool and model to use.
+Makes video, images, speech, music and sound effects with Higgsfield's own MCP server, signed in with your Higgsfield account. The skill says which tool and model to use.

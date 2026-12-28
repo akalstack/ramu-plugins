@@ -86,7 +86,7 @@ Official plugins are maintained by Akalstack in `plugins/<name>/`. Each one:
 - passes `ramu plugin check plugins/<name>`;
 - has an entry in `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"` and an `adds` summary;
 - declares every network domain, connector key and read-only command it uses;
-- bumps `version` in both its manifest and its entry when it changes.
+- bumps `version` in both its manifest and its entry when it changes. Official plugins stay on 1.x; a new major version is the maintainer's decision, never an agent's.
 
 ## Signatures
 

@@ -33,6 +33,10 @@ jobs:
           for plugin in plugins/*/; do
             echo "::group::$plugin"
             node "$RUNNER_TEMP/ramu/apps/server/dist/cli.js" plugin check "$plugin" || status=1
+            jq -e --slurpfile own "$plugin.claude-plugin/plugin.json" \
+              'all(.plugins[] | select(.name == $own[0].name); .version == $own[0].version)' \
+              .claude-plugin/marketplace.json > /dev/null ||
+              { echo "The version in marketplace.json differs from the manifest's."; status=1; }
             echo "::endgroup::"
           done
           exit $status

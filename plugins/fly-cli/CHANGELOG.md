@@ -1,9 +1,9 @@
 # Changelog
 
-## 2.1.0
+## 1.1.0
 
 Adds Fly's own `fly` skill, fetched from superfly/skills at a pinned commit, and Fly's hosted MCP server (`mcp.fly.io`).
 
-## 2.0.0
+## 1.0.0
 
-Moves the Fly.io token onto a Fly.io connector (Customize → Connectors), and suggests the plugin in projects with fly.toml.
+Launches and deploys apps on Fly.io through flyctl, with the token on a Fly.io connector (Customize → Connectors), and suggests the plugin in projects with fly.toml.

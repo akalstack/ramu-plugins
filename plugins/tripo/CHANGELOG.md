@@ -1,5 +1,5 @@
 # Changelog
 
-## 2.0.0
+## 1.0.0
 
-Ramu no longer has make_model. The skill walks through Tripo's MCP tools directly; the API key goes on the tripo server in Customize → MCP servers.
+Makes 3D models for games with Tripo's own MCP tools. The skill walks through them, and the API key goes on the tripo server in Customize → MCP servers.

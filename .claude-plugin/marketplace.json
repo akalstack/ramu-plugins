@@ -12,7 +12,7 @@
       "name": "fly-cli",
       "source": "./plugins/fly-cli",
       "description": "Launch and deploy apps on Fly.io through flyctl, signed in with a Fly.io token kept on the host.",
-      "version": "2.1.0",
+      "version": "1.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -169,7 +169,7 @@
       "name": "grafana-data",
       "source": "./plugins/grafana-data",
       "description": "Query Grafana metrics, logs and dashboards through Grafana's own MCP servers: the hosted one for Grafana Cloud, or mcp-grafana for any Grafana.",
-      "version": "2.1.0",
+      "version": "1.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -199,7 +199,7 @@
       "name": "amplitude-data",
       "source": "./plugins/amplitude-data",
       "description": "Ask Amplitude about events, charts and users through Amplitude's hosted MCP server, signed in with your Amplitude account (US or EU).",
-      "version": "2.1.0",
+      "version": "1.1.0",
       "author": {
         "name": "Akalstack"
       },
@@ -319,7 +319,7 @@
       "name": "higgsfield-media",
       "source": "./plugins/higgsfield-media",
       "description": "Make video, images, speech, music and sound effects with Higgsfield's own MCP server, signed in with your Higgsfield account.",
-      "version": "2.0.0",
+      "version": "1.0.0",
       "author": {
         "name": "Akalstack"
       },
@@ -349,7 +349,7 @@
       "name": "meshy",
       "source": "./plugins/meshy",
       "description": "Make textured, rigged and animated 3D models for games with Meshy's hosted MCP server, signed in with your Meshy account.",
-      "version": "2.0.0",
+      "version": "1.0.0",
       "author": {
         "name": "Akalstack"
       },
@@ -379,7 +379,7 @@
       "name": "tripo",
       "source": "./plugins/tripo",
       "description": "Make 3D models for games with Tripo's own MCP tools from a description or a picture, and rig, animate, texture and convert them, on your Tripo API key.",
-      "version": "2.0.0",
+      "version": "1.0.0",
       "author": {
         "name": "Akalstack"
       },
@@ -409,7 +409,7 @@
       "name": "godot",
       "source": "./plugins/godot",
       "description": "Build, check and export Godot 4 games through the godot command, including a web export that publishes like any static site.",
-      "version": "2.0.0",
+      "version": "1.0.0",
       "author": {
         "name": "Akalstack"
       },
